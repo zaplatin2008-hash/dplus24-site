@@ -9,7 +9,7 @@
    */
   window.DPLUS_ANALYTICS = window.DPLUS_ANALYTICS || {
     ymId: null,  // Например: 99123456 (число)
-    ga4Id: null  // Например: "G-XXXXXXXXXX" (строка)
+    ga4Id: "G-2MY0WPQKEQ"  // Например: "G-XXXXXXXXXX" (строка)
   };
 
   var cfg = window.DPLUS_ANALYTICS;
