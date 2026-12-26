@@ -26,6 +26,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="module" crossorigin src="/assets/main-DOnS_ont.js"></script>
+    <script defer src="/assets/form-send.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/main-CEhHwGFz.css">
   </head>
   <body class="is-over-hero">
@@ -746,6 +747,20 @@
                 <p class="field-error" id="consent-error"></p>
               </div>
 
+              <div class="field captcha-field">
+                <label for="captcha">Код с картинки</label>
+                <div class="captcha-row">
+                  <canvas id="captcha-canvas" class="captcha-canvas" width="180" height="60" role="img" aria-label="Код с картинки из пяти символов"></canvas>
+                  <button class="btn btn-secondary captcha-refresh" type="button" id="captcha-refresh">Обновить код</button>
+                </div>
+                <input id="captcha" name="captcha" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" required aria-describedby="captcha-error" />
+                <p class="field-error" id="captcha-error"></p>
+              </div>
+              <div class="hp-field" aria-hidden="true">
+                <label for="company_site">Не заполняйте это поле</label>
+                <input id="company_site" name="_honey" type="text" tabindex="-1" autocomplete="off" value="" />
+              </div>
+
               <p class="form-note">Обычно отвечаем в течение 1 рабочего дня.</p>
               <p class="form-status" id="form-status" role="alert"></p>
               <button class="btn btn-primary" type="submit">Отправить заявку</button>
@@ -756,11 +771,10 @@
                 <span class="marker" aria-hidden="true"></span>
                 Заявка
               </p>
-              <h3>Заявка сформирована</h3>
+              <h3 id="confirmation-title">Заявка отправлена</h3>
               <p id="confirmation-text"></p>
               <div class="hero-actions">
-                <button class="btn btn-primary" type="button" id="copy-inquiry">Скопировать текст заявки</button>
-                <a class="btn btn-secondary" id="mailto-fallback" href="mailto:dplus77@mail.ru">Отправить письмо на dplus77@mail.ru</a>
+                <a class="btn btn-secondary" id="mailto-fallback" href="mailto:dplus77@mail.ru" hidden>Отправить письмо на dplus77@mail.ru</a>
                 <button class="btn btn-ghost" type="button" id="reset-form">Новая заявка</button>
               </div>
             </div>
