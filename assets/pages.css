@@ -1,0 +1,530 @@
+/* Общие стили посадочных страниц услуг, блога кейсов и FAQ-блоков dplus24.ru */
+
+.page-hero {
+  background: var(--graphite);
+  color: var(--white);
+  padding: calc(var(--header-h) + 40px) 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(29, 43, 58, 0.96) 0%, rgba(29, 43, 58, 0.84) 55%, rgba(242, 106, 33, 0.14) 100%);
+  pointer-events: none;
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 0.82rem;
+  color: #c9d1d9;
+}
+
+.breadcrumbs a {
+  color: #e4e8ec;
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--orange);
+  text-decoration: underline;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 8px;
+  color: var(--concrete);
+}
+
+.page-hero h1 {
+  color: var(--white);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  max-width: 24ch;
+  margin: 0 0 16px;
+}
+
+.page-hero .lead {
+  color: #dce3ea;
+  font-size: 1.15rem;
+  max-width: 64ch;
+  margin: 0 0 24px;
+}
+
+.page-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 24px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  list-style: none;
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 0.88rem;
+}
+
+.page-meta-strip li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-meta-strip span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #aeb8c2;
+}
+
+.page-meta-strip strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.content-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.info-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-muted {
+  background: var(--light);
+}
+
+.info-card h3 {
+  font-size: 1.15rem;
+  color: var(--graphite);
+}
+
+.info-card p {
+  margin: 0;
+  color: #2f3b47;
+}
+
+.info-card ul {
+  margin: 6px 0 0;
+  padding-left: 1.2rem;
+  color: #2f3b47;
+}
+
+.info-card li + li {
+  margin-top: 6px;
+}
+
+.okved-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.okved-pills li {
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 0.8rem;
+  background: var(--light);
+  border: 1px solid var(--line);
+  color: var(--graphite);
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+/* Карточки кейсов в блоге */
+.case-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.case-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.case-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--graphite);
+}
+
+.case-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.case-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--graphite);
+  color: var(--white);
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.case-card-badge.is-orange {
+  background: var(--orange);
+}
+
+.case-card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.case-card-meta {
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 0.78rem;
+  color: var(--steel);
+  margin: 0;
+}
+
+.case-card-body h3 {
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.case-card-body h3 a {
+  color: var(--graphite);
+  text-decoration: none;
+}
+
+.case-card-body h3 a:hover {
+  color: var(--orange);
+}
+
+.case-card-body p {
+  margin: 0;
+  color: #364452;
+  font-size: 0.96rem;
+}
+
+.case-card-link {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--orange);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.case-card-link:hover {
+  text-decoration: underline;
+}
+
+/* Детальная страница кейса */
+.case-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.case-article h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  margin: 30px 0 12px;
+  color: var(--graphite);
+}
+
+.case-article h2:first-child {
+  margin-top: 0;
+}
+
+.case-article p {
+  margin: 0 0 14px;
+  color: #263340;
+  line-height: 1.65;
+}
+
+.case-article ul {
+  margin: 0 0 16px;
+  padding-left: 1.25rem;
+  line-height: 1.65;
+}
+
+.case-article li + li {
+  margin-top: 6px;
+}
+
+.case-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.case-gallery figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.case-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.case-gallery figcaption {
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  color: var(--steel);
+}
+
+.case-sidebar {
+  background: var(--light);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 22px;
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+}
+
+.case-sidebar h3 {
+  font-size: 1.05rem;
+  margin: 0 0 14px;
+}
+
+.case-facts {
+  margin: 0 0 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.case-facts dt {
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--steel);
+}
+
+.case-facts dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  color: var(--graphite);
+  word-break: break-word;
+}
+
+.case-sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* FAQ аккордеон */
+.faq-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  font-family: Montserrat, Arial, sans-serif;
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--graphite);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--light);
+  color: var(--orange);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+  background: var(--orange);
+  color: var(--white);
+}
+
+.faq-answer {
+  padding: 0 22px 18px;
+  color: #2c3a47;
+  line-height: 1.62;
+  border-top: 1px solid #eceff2;
+  padding-top: 14px;
+}
+
+.faq-answer p {
+  margin: 0;
+}
+
+/* Блок CTA на внутренних страницах */
+.cta-band {
+  background: var(--graphite);
+  color: var(--white);
+  border-radius: 8px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  gap: 24px;
+  align-items: center;
+}
+
+.cta-band h2 {
+  color: var(--white);
+  margin: 0 0 10px;
+}
+
+.cta-band p {
+  color: #d3dce5;
+  margin: 0;
+  max-width: 58ch;
+}
+
+.cta-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Ссылки на услуги и кейсы в карточках на главной */
+.service-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.service-detail-link:hover {
+  text-decoration: underline;
+}
+
+.footer-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+}
+
+.footer-nav-links a {
+  color: #e4e8ec;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-nav-links a:hover {
+  color: var(--orange);
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .content-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case-layout {
+    grid-template-columns: 1fr;
+  }
+  .case-sidebar {
+    position: static;
+  }
+  .cta-band {
+    grid-template-columns: 1fr;
+    padding: 26px 22px;
+  }
+}
+
+@media (max-width: 680px) {
+  .content-grid,
+  .content-grid-3,
+  .case-gallery {
+    grid-template-columns: 1fr;
+  }
+}

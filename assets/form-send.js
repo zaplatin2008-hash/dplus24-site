@@ -145,6 +145,7 @@
     }
 
     function showConfirmation(kind, text, data) {
+      if (kind === "success" && data && typeof window.dplusTrackGoal === "function") { window.dplusTrackGoal("form_submit", { work_type: data.workType || "", location: window.location.pathname }); }
       if (confirmationTitle) confirmationTitle.textContent = kind === "success" ? "Заявка отправлена" : "Заявка не отправлена";
       confirmationText.textContent = text;
       if (mailtoFallback) {
