@@ -8,7 +8,7 @@
    * автоматически на всех страницах сайта.
    */
   window.DPLUS_ANALYTICS = window.DPLUS_ANALYTICS || {
-    ymId: null,  // Например: 99123456 (число)
+    ymId: 116071985,  // Яндекс.Метрика ДИЗАЙН ПЛЮС (dplus24.ru)
     ga4Id: "G-2MY0WPQKEQ"  // Например: "G-XXXXXXXXXX" (строка)
   };
 
